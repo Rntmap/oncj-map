@@ -5,13 +5,141 @@
   "latest_snapshot": "2026-12-04",
   "weeks": [
     {
+      "week_start": "2027-05-01",
+      "week_label": "May 01",
+      "available_now": 633,
+      "avg_price_available": 2260.06,
+      "avg_price_rented": 2820.0,
+      "velocity_per_week": 1.2,
+      "total_rented": 7,
+      "rented_since_last": 4,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 565
+        },
+        {
+          "date": "2026-11-14",
+          "available": 606
+        },
+        {
+          "date": "2026-11-21",
+          "available": 621
+        },
+        {
+          "date": "2026-11-29",
+          "available": 629
+        },
+        {
+          "date": "2026-12-04",
+          "available": 633
+        }
+      ]
+    },
+    {
+      "week_start": "2027-05-08",
+      "week_label": "May 08",
+      "available_now": 660,
+      "avg_price_available": 2334.2,
+      "avg_price_rented": 1802.5,
+      "velocity_per_week": 1.4,
+      "total_rented": 8,
+      "rented_since_last": 4,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 587
+        },
+        {
+          "date": "2026-11-14",
+          "available": 634
+        },
+        {
+          "date": "2026-11-21",
+          "available": 649
+        },
+        {
+          "date": "2026-11-29",
+          "available": 656
+        },
+        {
+          "date": "2026-12-04",
+          "available": 660
+        }
+      ]
+    },
+    {
+      "week_start": "2027-05-15",
+      "week_label": "May 15",
+      "available_now": 714,
+      "avg_price_available": 2476.11,
+      "avg_price_rented": 1294.0,
+      "velocity_per_week": 0.9,
+      "total_rented": 5,
+      "rented_since_last": 1,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 630
+        },
+        {
+          "date": "2026-11-14",
+          "available": 683
+        },
+        {
+          "date": "2026-11-21",
+          "available": 700
+        },
+        {
+          "date": "2026-11-29",
+          "available": 708
+        },
+        {
+          "date": "2026-12-04",
+          "available": 714
+        }
+      ]
+    },
+    {
+      "week_start": "2027-05-22",
+      "week_label": "May 22",
+      "available_now": 723,
+      "avg_price_available": 2833.59,
+      "avg_price_rented": 2905.44,
+      "velocity_per_week": 1.6,
+      "total_rented": 9,
+      "rented_since_last": 4,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 641
+        },
+        {
+          "date": "2026-11-14",
+          "available": 701
+        },
+        {
+          "date": "2026-11-21",
+          "available": 716
+        },
+        {
+          "date": "2026-11-29",
+          "available": 721
+        },
+        {
+          "date": "2026-12-04",
+          "available": 723
+        }
+      ]
+    },
+    {
       "week_start": "2027-05-29",
       "week_label": "May 29 (Memorial Day)",
       "available_now": 740,
       "avg_price_available": 3221.68,
-      "avg_price_rented": 2885.79,
-      "velocity_per_week": 3.3,
-      "total_rented": 19,
+      "avg_price_rented": 2896.11,
+      "velocity_per_week": 3.1,
+      "total_rented": 18,
       "rented_since_last": 4,
       "history": [
         {
@@ -41,9 +169,9 @@
       "week_label": "Jun 05",
       "available_now": 875,
       "avg_price_available": 3576.68,
-      "avg_price_rented": 3753.89,
-      "velocity_per_week": 4.7,
-      "total_rented": 27,
+      "avg_price_rented": 3794.42,
+      "velocity_per_week": 4.5,
+      "total_rented": 26,
       "rented_since_last": 3,
       "history": [
         {
@@ -73,9 +201,9 @@
       "week_label": "Jun 12",
       "available_now": 795,
       "avg_price_available": 4029.84,
-      "avg_price_rented": 3788.42,
-      "velocity_per_week": 8.4,
-      "total_rented": 48,
+      "avg_price_rented": 3811.57,
+      "velocity_per_week": 8.2,
+      "total_rented": 47,
       "rented_since_last": 14,
       "history": [
         {
@@ -105,9 +233,9 @@
       "week_label": "Jun 19",
       "available_now": 704,
       "avg_price_available": 4406.16,
-      "avg_price_rented": 4499.22,
-      "velocity_per_week": 13.7,
-      "total_rented": 78,
+      "avg_price_rented": 4505.7,
+      "velocity_per_week": 13.5,
+      "total_rented": 77,
       "rented_since_last": 14,
       "history": [
         {
@@ -137,9 +265,9 @@
       "week_label": "Jun 26",
       "available_now": 821,
       "avg_price_available": 5043.06,
-      "avg_price_rented": 5095.35,
-      "velocity_per_week": 14.9,
-      "total_rented": 85,
+      "avg_price_rented": 5108.39,
+      "velocity_per_week": 14.7,
+      "total_rented": 84,
       "rented_since_last": 16,
       "history": [
         {
@@ -201,9 +329,9 @@
       "week_label": "Jul 10",
       "available_now": 582,
       "avg_price_available": 5251.51,
-      "avg_price_rented": 5852.04,
-      "velocity_per_week": 16.3,
-      "total_rented": 93,
+      "avg_price_rented": 5872.17,
+      "velocity_per_week": 16.1,
+      "total_rented": 92,
       "rented_since_last": 19,
       "history": [
         {
@@ -233,9 +361,9 @@
       "week_label": "Jul 17",
       "available_now": 577,
       "avg_price_available": 5305.93,
-      "avg_price_rented": 5586.86,
-      "velocity_per_week": 15.0,
-      "total_rented": 86,
+      "avg_price_rented": 5605.53,
+      "velocity_per_week": 14.9,
+      "total_rented": 85,
       "rented_since_last": 18,
       "history": [
         {
@@ -361,9 +489,9 @@
       "week_label": "Aug 14",
       "available_now": 820,
       "avg_price_available": 4988.43,
-      "avg_price_rented": 5032.01,
-      "velocity_per_week": 13.5,
-      "total_rented": 77,
+      "avg_price_rented": 5045.59,
+      "velocity_per_week": 13.3,
+      "total_rented": 76,
       "rented_since_last": 18,
       "history": [
         {
@@ -393,9 +521,9 @@
       "week_label": "Aug 21",
       "available_now": 857,
       "avg_price_available": 4610.66,
-      "avg_price_rented": 4637.3,
-      "velocity_per_week": 11.2,
-      "total_rented": 64,
+      "avg_price_rented": 4650.59,
+      "velocity_per_week": 11.0,
+      "total_rented": 63,
       "rented_since_last": 21,
       "history": [
         {
@@ -425,9 +553,9 @@
       "week_label": "Aug 28",
       "available_now": 918,
       "avg_price_available": 4076.41,
-      "avg_price_rented": 3719.39,
-      "velocity_per_week": 6.6,
-      "total_rented": 38,
+      "avg_price_rented": 3746.95,
+      "velocity_per_week": 6.5,
+      "total_rented": 37,
       "rented_since_last": 6,
       "history": [
         {
@@ -457,9 +585,9 @@
       "week_label": "Sep 04 (Labor Day)",
       "available_now": 755,
       "avg_price_available": 3473.37,
-      "avg_price_rented": 3401.22,
-      "velocity_per_week": 6.5,
-      "total_rented": 37,
+      "avg_price_rented": 3420.69,
+      "velocity_per_week": 6.3,
+      "total_rented": 36,
       "rented_since_last": 10,
       "history": [
         {
@@ -489,9 +617,9 @@
       "week_label": "Sep 11",
       "available_now": 732,
       "avg_price_available": 3007.5,
-      "avg_price_rented": 2924.69,
-      "velocity_per_week": 5.6,
-      "total_rented": 32,
+      "avg_price_rented": 2931.94,
+      "velocity_per_week": 5.4,
+      "total_rented": 31,
       "rented_since_last": 7,
       "history": [
         {
@@ -521,9 +649,9 @@
       "week_label": "Sep 18",
       "available_now": 819,
       "avg_price_available": 2687.55,
-      "avg_price_rented": 2704.2,
-      "velocity_per_week": 4.4,
-      "total_rented": 25,
+      "avg_price_rented": 2741.88,
+      "velocity_per_week": 4.2,
+      "total_rented": 24,
       "rented_since_last": 4,
       "history": [
         {
@@ -553,9 +681,9 @@
       "week_label": "Sep 25",
       "available_now": 837,
       "avg_price_available": 2520.9,
-      "avg_price_rented": 2550.0,
-      "velocity_per_week": 2.8,
-      "total_rented": 16,
+      "avg_price_rented": 2626.67,
+      "velocity_per_week": 2.6,
+      "total_rented": 15,
       "rented_since_last": 3,
       "history": [
         {
@@ -577,6 +705,70 @@
         {
           "date": "2026-12-04",
           "available": 837
+        }
+      ]
+    },
+    {
+      "week_start": "2027-10-02",
+      "week_label": "Oct 02",
+      "available_now": 665,
+      "avg_price_available": 2273.6,
+      "avg_price_rented": 2253.89,
+      "velocity_per_week": 1.6,
+      "total_rented": 9,
+      "rented_since_last": 0,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 597
+        },
+        {
+          "date": "2026-11-14",
+          "available": 640
+        },
+        {
+          "date": "2026-11-21",
+          "available": 652
+        },
+        {
+          "date": "2026-11-29",
+          "available": 659
+        },
+        {
+          "date": "2026-12-04",
+          "available": 665
+        }
+      ]
+    },
+    {
+      "week_start": "2027-10-09",
+      "week_label": "Oct 09",
+      "available_now": 618,
+      "avg_price_available": 2212.65,
+      "avg_price_rented": 1810.0,
+      "velocity_per_week": 0.9,
+      "total_rented": 5,
+      "rented_since_last": 0,
+      "history": [
+        {
+          "date": "2026-10-25",
+          "available": 555
+        },
+        {
+          "date": "2026-11-14",
+          "available": 596
+        },
+        {
+          "date": "2026-11-21",
+          "available": 607
+        },
+        {
+          "date": "2026-11-29",
+          "available": 613
+        },
+        {
+          "date": "2026-12-04",
+          "available": 618
         }
       ]
     }

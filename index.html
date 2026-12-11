@@ -357,8 +357,8 @@ async function loadTrends() {
     }
     
     // Render table
-    renderTable(data.weeks);
-    if (window.DETAIL) renderFilterBar();
+    if (window.DETAIL) { renderFilterBar(); applyTrendFilter(); }   // applyTrendFilter adds the vs-market note
+    else renderTable(data.weeks);
     
   } catch (error) {
     console.error('Error loading trends:', error);
@@ -436,13 +436,17 @@ function computeWeeks(homes) {
   const elapsed = Math.max((new Date(S[L]) - new Date(S[0])) / 86400000 / 7, 1);
   return BASE.weeks.map(w => {
     const wk = w.week_start;
-    let n = 0, sum = 0, rented = 0, rsum = 0, since = 0;
+    let n = 0, sum = 0, rented = 0, rsum = 0, since = 0, rvmSum = 0, rvmN = 0;
     const hist = DETAIL.histIdx.map(() => 0);
     for (const h of homes) {
       const a = h.p[wk]; if (!a) continue;
       if (a[L] > 0) { n++; sum += a[L]; }
-      if (a[0] > 0 && !(a[L] > 0)) { rented++; rsum += a[0]; }
-      if (L > 0 && a[P] > 0 && !(a[L] > 0)) since++;
+      if (!h.x && a[0] > 0 && !(a[L] > 0)) {
+        rented++; rsum += a[0];
+        const mk = h.m && h.m[BASE.weeks.findIndex(x => x.week_start === wk)];   // that home's own market rate
+        if (mk > 0) { rvmSum += a[0] / mk - 1; rvmN++; }
+      }   // h.x: withdrawn listing, not a rental
+      if (!h.x && L > 0 && a[P] > 0 && !(a[L] > 0)) since++;
       DETAIL.histIdx.forEach((si, k) => { if (a[si] > 0) hist[k]++; });
     }
     return {
@@ -452,6 +456,7 @@ function computeWeeks(homes) {
       avg_price_rented: rented ? Math.round(rsum / rented * 100) / 100 : null,
       velocity_per_week: Math.round(rented / elapsed * 10) / 10,
       total_rented: rented, rented_since_last: since,
+      rented_vs_market: rvmN >= 3 ? rvmSum / rvmN * 100 : null,
       history: DETAIL.histIdx.map((si, k) => ({ date: S[si], available: hist[k] }))
     };
   });
@@ -470,7 +475,10 @@ function computeStats(homes) {
 function applyTrendFilter() {
   renderFilterBar();
   let weeks;
-  if (!filterActive()) { weeks = BASE.weeks; window.WEEK_STATS = ORIG_STATS; }
+  if (!filterActive()) {
+    weeks = BASE.weeks; window.WEEK_STATS = ORIG_STATS;
+    if (DETAIL) { const all = computeWeeks(DETAIL.homes); weeks = weeks.map((w, i) => ({ ...w, rented_vs_market: all[i].rented_vs_market })); }
+  }
   else { const hs = filteredHomes(); weeks = computeWeeks(hs); window.WEEK_STATS = computeStats(hs); }
   setVelocityBands(weeks);
   renderInfoBox(BASE);
@@ -489,11 +497,12 @@ function renderInfoBox(data) {
       <summary style="cursor:pointer;font-weight:700;font-size:1.1rem;color:var(--ocean)">How to read this data</summary>
       <div style="margin-top:10px"></div>
       <p><strong>Available Now:</strong> Number of properties still available for that week</p>
-      <p><strong>Booked This Week:</strong> Properties that rented since the last update</p>
+      <p><strong>Booked This Update:</strong> Homes whose week was open at the previous update and is no longer open now. Withdrawn listings are not counted.</p>
       <p><strong>Avg Price (Available):</strong> Average weekly rate of properties still on the market</p>
-      <p><strong>Avg Price (Rented):</strong> Average weekly rate of properties that rented since first snapshot</p>
+      <p><strong>Avg Price (Rented):</strong> Average first-seen rate of homes that rented since tracking began (Oct 25). The small note under it compares those homes with each home's own Rate Tool market rate, so it is not skewed by which sizes of home happened to rent. Weeks already booked before tracking began are not included.</p>
       <p><strong>Velocity:</strong> Properties rented per week over entire tracking period (higher = booking faster). Colours rank weeks against each other this season.</p>
-      ${window.WEEK_STATS ? '<p><strong>% Booked:</strong> Share of all listings with a 2027 rate for that week that are already rented.</p>' : ''}
+      ${window.WEEK_STATS ? '<p><strong>% Booked:</strong> Share of all listings with a 2027 rate for that week that Berger shows as booked (struck through), including weeks booked before tracking began. This is why it is higher than the rented-since-tracking counts.</p>' : ''}
+      <p><strong>Season:</strong> the 24 Saturday weeks from May 1 to Oct 9, 2027, the same weeks the Rate Tool prices.</p>
       <p style="margin-top:12px;"><strong>Snapshots analyzed:</strong> ${snapshots} weeks of data (${dateRange})</p>
       
       <div class="legend">
@@ -646,15 +655,15 @@ function renderTable(weeks) {
     if (velocity >= VEL.hot) velocityClass = 'velocity-hot';
     else if (velocity >= VEL.med) velocityClass = 'velocity-medium';
 
+    // Compare each rented home with its OWN market rate, so a different mix of homes
+    // (bigger vs smaller) doesn't read as premium or budget demand.
     let priceComparison = '';
-    if (availPrice && rentedPrice) {
-      const diff = rentedPrice - availPrice;
-      const pct = ((diff / availPrice) * 100).toFixed(0);
-      if (Math.abs(diff) > 200) {
-        const sign = diff > 0 ? '+' : '';
-        const cls = diff > 0 ? 'price-higher' : 'price-lower';
-        const insight = diff > 0 ? '(premium moving)' : '(budget moving)';
-        priceComparison = '<div class="price-comparison ' + cls + '">' + sign + pct + '% ' + insight + '</div>';
+    if (week.rented_vs_market != null) {
+      const v = week.rented_vs_market;
+      if (Math.abs(v) >= 3) {
+        const cls = v > 0 ? 'price-higher' : 'price-lower';
+        priceComparison = '<div class="price-comparison ' + cls + '">' + (v > 0 ? '+' : '') + v.toFixed(0) + '% vs market ' +
+          (v > 0 ? '(booking above market)' : '(booking below market)') + '</div>';
       }
     }
 
